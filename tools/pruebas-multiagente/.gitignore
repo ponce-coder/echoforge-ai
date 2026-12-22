@@ -1,0 +1,5 @@
+# Datos de las ejecuciones simuladas (se regeneran)
+datos/simulado/
+# El libro real (datos/real/) SÍ se versiona: es la memoria del gasto.
+# Respaldo temporal de escrituras atómicas
+*.tmp-*

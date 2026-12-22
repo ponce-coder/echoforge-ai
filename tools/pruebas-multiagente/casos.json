@@ -1,0 +1,127 @@
+[
+ {
+  "id": "P1-codigo-backend",
+  "cat": "codigo",
+  "ia": "GitHub Copilot",
+  "dificultad": "alta",
+  "foco": "programación",
+  "camposUsuario": {
+   "#cod-tipo": "backend",
+   "#cod-tarea": "API REST en FastAPI para un sistema de reservas de laboratorio: autenticación con JWT, roles alumno/profesor, CRUD de reservas con validación de horarios traslapados y base de datos PostgreSQL con SQLAlchemy.",
+   "#cod-lang": "Python"
+  },
+  "promptBase": "Eres un desarrollador de software experto especializado en Python.\n\nTAREA: API REST en FastAPI para un sistema de reservas de laboratorio: autenticación con JWT, roles alumno/profesor, CRUD de reservas con validación de horarios traslapados y base de datos PostgreSQL con SQLAlchemy.\n\nREQUISITOS:\n• Tipo de proyecto: backend / API\n• Lenguaje: Python\n• El código debe ser funcional, limpio y seguir buenas prácticas\n• Manejo de errores donde sea necesario\n• Nombres de variables descriptivos en español o inglés, consistentes\n\nENTREGA: Solo el código listo para ejecutar. Si asumes algo, explícalo en máximo 2 líneas al final."
+ },
+ {
+  "id": "P2-codigo-script",
+  "cat": "codigo",
+  "ia": "ChatGPT",
+  "dificultad": "media",
+  "foco": "programación",
+  "camposUsuario": {
+   "#cod-tipo": "script",
+   "#cod-tarea": "Script que lea un CSV de calificaciones (matrícula, nombre, 4 parciales), calcule promedio ponderado (20/20/20/40), marque reprobados con promedio menor a 7 y exporte un Excel con formato condicional."
+  },
+  "promptBase": "Eres un desarrollador de software experto.\n\nTAREA: Script que lea un CSV de calificaciones (matrícula, nombre, 4 parciales), calcule promedio ponderado (20/20/20/40), marque reprobados con promedio menor a 7 y exporte un Excel con formato condicional.\n\nREQUISITOS:\n• Tipo de proyecto: script de automatización\n• Manejo de errores: sí, con manejo de errores robusto y logs\n• El código debe ser funcional, limpio y seguir buenas prácticas\n• Manejo de errores donde sea necesario\n• Nombres de variables descriptivos en español o inglés, consistentes\n\nENTREGA: Solo el código listo para ejecutar. Si asumes algo, explícalo en máximo 2 líneas al final."
+ },
+ {
+  "id": "P3-documento-tesis",
+  "cat": "documento",
+  "ia": "Claude",
+  "dificultad": "alta",
+  "foco": "académico",
+  "camposUsuario": {
+   "#doc-tipo": "tesis",
+   "click:#tesis-nivel-mae": "",
+   "#doc-tarea": "Marco teórico de una tesis de maestría sobre la adopción de inteligencia artificial generativa en la docencia universitaria en México, con citas en formato APA 7."
+  },
+  "promptBase": "Eres un asesor de posgrado experto en investigación científica y redacción de tesis de maestría.\n\nTAREA: Marco teórico de una tesis de maestría sobre la adopción de inteligencia artificial generativa en la docencia universitaria en México, con citas en formato APA 7.\n\nESPECIFICACIONES DE LA TESIS:\n• Nivel académico: Tesis de Maestría\n• Tipo de maestría: maestría de investigación\n• Estado del arte: sí, con estado del arte exhaustivo de los últimos 5 años\n• Nivel de profundidad avanzado: marco teórico robusto, revisión exhaustiva de literatura, aportación aplicada al campo\n• Lenguaje académico riguroso con posicionamiento teórico claro\n• Coherencia con el método científico en todo momento\n• Sé claro cuando cites ejemplos ilustrativos vs fuentes verificadas\n\n\nINICIA EL DOCUMENTO DIRECTAMENTE. No hagas introducción previa ni expliques lo que harás."
+ },
+ {
+  "id": "P4-documento-reporte",
+  "cat": "documento",
+  "ia": "Gemini",
+  "dificultad": "media",
+  "foco": "académico",
+  "camposUsuario": {
+   "#doc-tipo": "reporte",
+   "#doc-tarea": "Reporte sobre los Incoterms 2020 para la materia de Comercio Internacional: definición, clasificación por grupos, responsabilidades de comprador y vendedor, y un caso práctico de importación a México. Formato APA."
+  },
+  "promptBase": "Eres un experto en redacción académica y técnica.\n\nTAREA: Reporte sobre los Incoterms 2020 para la materia de Comercio Internacional: definición, clasificación por grupos, responsabilidades de comprador y vendedor, y un caso práctico de importación a México. Formato APA.\n\nESPECIFICACIONES:\n• Tipo de documento: Reporte académico\n• Lenguaje académico formal\n• Argumentación bien sustentada con evidencia o fuentes\n\n\nINICIA EL DOCUMENTO DIRECTAMENTE. No hagas introducción previa ni expliques lo que harás."
+ },
+ {
+  "id": "P5-general-foda",
+  "cat": "general",
+  "ia": "Perplexity",
+  "dificultad": "media",
+  "foco": "análisis",
+  "camposUsuario": {
+   "#gen-categoria-tarea": "foda",
+   "#gen-tarea": "Análisis FODA de una cafetería de especialidad que quiere abrir una segunda sucursal cerca de una universidad en Guadalajara."
+  },
+  "promptBase": "Eres un asistente experto y altamente capacitado.\n\nTAREA: Análisis FODA de una cafetería de especialidad que quiere abrir una segunda sucursal cerca de una universidad en Guadalajara.\n\nFORMATO DE RESPUESTA:\n• Estructura la respuesta en Fortalezas, Oportunidades, Debilidades y Amenazas\n• Respuestas concretas, sin rodeos ni frases de relleno\n• Usa datos, ejemplos o evidencia cuando sea relevante\n• Profundidad adecuada: ni superficial ni excesivamente larga\n\n\nComienza directamente con la respuesta."
+ },
+ {
+  "id": "P6-excel-presupuesto",
+  "cat": "excel",
+  "ia": "Copilot",
+  "dificultad": "baja",
+  "foco": "análisis",
+  "camposUsuario": {
+   "#exc-tipo": "presupuesto",
+   "#exc-tarea": "Presupuesto mensual de un estudiante foráneo: renta, comida, transporte, materiales y ahorro, con gráfica de gastos y alerta si se pasa del ingreso."
+  },
+  "promptBase": "Eres un experto en Microsoft Excel y hojas de cálculo.\n\nTAREA: Presupuesto mensual de un estudiante foráneo: renta, comida, transporte, materiales y ahorro, con gráfica de gastos y alerta si se pasa del ingreso.\n\nESPECIFICACIONES:\n• Tipo de hoja: presupuesto / control de gastos\n• Nivel del usuario: para un usuario básico de Excel, usando fórmulas simples y claras\n• Período: mensual\n• Moneda: MXN (pesos mexicanos)\n• sí, incluye una sección de instrucciones de uso\n\nINSTRUCCIONES DE FORMATO:\n• Describe la estructura de la hoja: nombres de columnas, filas, rangos\n• Incluye las fórmulas exactas de Excel que se necesitan (con sintaxis correcta)\n• Indica qué celdas deben tener formato condicional, validación de datos o listas desplegables\n• Si aplica, explica cómo crear gráficas paso a paso\n• Responde de forma ordenada, lista para implementar sin conocimientos avanzados\n"
+ },
+ {
+  "id": "P7-texto-academico",
+  "cat": "texto",
+  "ia": "ChatGPT",
+  "dificultad": "alta",
+  "foco": "académico / complejo",
+  "camposUsuario": {
+   "#txt-tono": "formal",
+   "#txt-tarea": "Ensayo argumentativo de 1200 palabras sobre si las universidades deben permitir el uso de IA generativa en tareas, con postura clara, dos contraargumentos y conclusión.",
+   "check:#txt-humanizar": "",
+   "#txt-humanizar-select": "mucho"
+  },
+  "promptBase": "Actúa como un redactor experto y profesional.\n\nTAREA: Ensayo argumentativo de 1200 palabras sobre si las universidades deben permitir el uso de IA generativa en tareas, con postura clara, dos contraargumentos y conclusión.\n\nINSTRUCCIONES OBLIGATORIAS:\n• Tono: formal y académico\n• Idioma de respuesta: en español\n• Estructura: con introducción, desarrollo y conclusión claramente delimitados\n• Redacción fluida, concreta y sin frases de relleno\n• Comienza directamente con el contenido desde la primera línea\n\n\nINSTRUCCIONES DE HUMANIZACIÓN (nivel: Mucho — voz personal):\n• Evita por completo frases típicas de IA (\"es importante destacar\", \"en conclusión\", \"cabe mencionar\", \"en resumen\", \"en el mundo actual\", \"a lo largo de\", \"por otro lado\").\n• Varía mucho la longitud y ritmo de las oraciones, incluye alguna oración corta y directa entre las largas.\n• Escribe con voz personal, como si fuera una persona real con opinión propia, no un resumen neutral.\n• No uses listas de bullets a menos que sea absolutamente necesario; prioriza párrafos con conexión natural de ideas.\n• Permite pequeñas imperfecciones de estilo (repeticiones leves, alguna frase coloquial) para que no suene perfecto ni artificial.\n• Evita la estructura predecible de \"introducción-desarrollo-conclusión\" calcada; que fluya como pensamiento natural.\n\nIMPORTANTE: No expliques lo que vas a hacer ni des preámbulos. Entrega el texto listo para usar, sin comentarios previos."
+ },
+ {
+  "id": "P8-imagen-retrato",
+  "cat": "imagen",
+  "ia": "Midjourney",
+  "dificultad": "media",
+  "foco": "creativo",
+  "camposUsuario": {
+   "#img-tipo": "retrato",
+   "#img-escena": "Retrato de graduación de una persona real con toga y birrete, en el campus al atardecer, sonriendo.",
+   "click:#opt-con-persona": ""
+  },
+  "promptBase": "portrait photography, photo of one person, Retrato de graduación de una persona real con toga y birrete, en el campus al atardecer, sonriendo., sharp focus, professional photography, 8K resolution, ultra detailed\n\n[FACE PRESERVATION — HIGH PRIORITY:\n• CRITICAL: DO NOT alter, modify, or change facial features in any way — preserve the exact face as given in the reference image\n• natural skin texture, realistic pores, no heavy retouching or AI smoothing\n• natural authentic expression, not forced or artificial]\n\n💡 Tip Midjourney: usa --cref [URL de tu foto] para referencia de personaje. Añade --cw 100 para máxima consistencia de rostro.\n\nNegative prompt: blurry, deformed, low quality, watermark, text overlay, oversaturated, ugly, artifacts, pixelated, distorted face, changed face, different person, wrong facial features, plastic skin, over-smoothed skin, unnatural expression"
+ },
+ {
+  "id": "P9-video",
+  "cat": "video",
+  "ia": "Kling AI",
+  "dificultad": "media",
+  "foco": "creativo",
+  "camposUsuario": {
+   "#vid-desc": "Clip de 8 segundos de un laboratorio de química: una estudiante mezcla dos reactivos y la solución cambia de azul a dorado, con vapor ligero.",
+   "click:#vid-opt-sin": ""
+  },
+  "promptBase": "Clip de 8 segundos de un laboratorio de química: una estudiante mezcla dos reactivos y la solución cambia de azul a dorado, con vapor ligero., no people, no humans, no figures, smooth motion, cinematic quality, sharp focus, professional color grading\n\nNegative prompt: shaky camera, blurry motion, distorted, watermark, text overlay, low quality, flickering, artifacts, jumpcuts, people, humans, person, figure, man, woman, child"
+ },
+ {
+  "id": "P10-canva-post",
+  "cat": "canva",
+  "ia": "Canva AI",
+  "dificultad": "baja",
+  "foco": "creativo",
+  "camposUsuario": {
+   "#can-tipo": "post",
+   "#can-tarea": "Post de Instagram para anunciar un taller gratuito de redacción académica el jueves a las 5 pm en la biblioteca central."
+  },
+  "promptBase": "Actúa como un diseñador gráfico profesional experto en Canva.\n\nTAREA: Post de Instagram para anunciar un taller gratuito de redacción académica el jueves a las 5 pm en la biblioteca central.\n\nESPECIFICACIONES DEL DISEÑO:\n• Tipo de diseño: post para redes sociales\n\nINSTRUCCIONES DE DISEÑO:\n• Describe la composición visual: qué va en cada zona (superior, central, inferior)\n• Especifica tipografía sugerida (tipo de fuente, tamaño relativo, peso)\n• Indica la jerarquía visual: qué elemento llama más la atención primero\n• Sugiere qué tipo de imágenes o iconos complementan el diseño\n• Entrega el prompt listo para usarse en Canva AI o para guiar el diseño manualmente\n"
+ }
+]
