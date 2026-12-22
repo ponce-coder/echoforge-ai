@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 type NavbarProps = {
   variant?: "guest" | "logged";
 };
 
 export default function Navbar({ variant = "guest" }: NavbarProps) {
+  const ruta = usePathname();
+  const clase = (href: string) =>
+    `px-3.5 py-1.5 text-[13px] font-medium rounded-lg hover:bg-white/5 transition-colors ${ruta === href ? "text-t1" : "text-t3 hover:text-t1"}`;
+
   return (
-    <nav className="sticky top-0 z-50 h-[62px] px-8 flex items-center justify-between bg-bg/85 backdrop-blur-xl border-b border-border">
+    <nav className="sticky top-0 z-50 h-[62px] px-4 sm:px-8 flex items-center justify-between bg-bg/85 backdrop-blur-xl border-b border-border">
       <Link href="/" className="flex items-center gap-2.5 group">
         <div
           className="w-[34px] h-[34px] rounded-[9px] flex items-center justify-center text-[15px] shadow-neo"
@@ -25,24 +30,26 @@ export default function Navbar({ variant = "guest" }: NavbarProps) {
       {variant === "guest" ? (
         <>
           <div className="hidden md:flex gap-1">
-            <Link href="/" className="px-3.5 py-1.5 text-[13px] font-medium text-t1 rounded-lg hover:bg-white/5 transition-colors">
+            <Link href="/" className={clase("/")}>
               Producto
             </Link>
-            <Link href="/precios" className="px-3.5 py-1.5 text-[13px] font-medium text-t3 rounded-lg hover:bg-white/5 hover:text-t1 transition-colors">
+            <Link href="/generador" className={clase("/generador")}>
+              Generador
+            </Link>
+            <Link href="/precios" className={clase("/precios")}>
               Precios
             </Link>
-            <span className="px-3.5 py-1.5 text-[13px] font-medium text-t3">Docs</span>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="px-4 py-2 text-[13px] font-medium text-t2 border border-border2 rounded-lg hover:border-purple hover:text-t1 transition-all"
+              className="hidden sm:inline-block px-4 py-2 text-[13px] font-medium text-t2 border border-border2 rounded-lg hover:border-purple hover:text-t1 transition-all"
             >
               Iniciar sesión
             </Link>
             <Link
-              href="/register"
-              className="px-4.5 py-2 text-[13px] font-semibold text-white rounded-lg shadow-[0_4px_16px_rgba(167,139,250,0.3)]"
+              href="/generador"
+              className="px-3.5 sm:px-4.5 py-2 text-[13px] font-semibold text-white rounded-lg shadow-[0_4px_16px_rgba(167,139,250,0.3)]"
               style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc)" }}
             >
               Empezar gratis →

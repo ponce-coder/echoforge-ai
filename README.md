@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EchoForge AI
 
-## Getting Started
+Generador de prompts para cualquier IA, by Ponce Zaragoza (inspired by XA). Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4 y TypeScript.
 
-First, run the development server:
+## Rutas
+
+| Ruta | Contenido |
+|---|---|
+| `/` | Página de inicio. Las tarjetas de categoría abren el generador con `?cat=` |
+| `/generador` | Generador Promptcraft v2.1: 8 categorías, +30 IAs, lector de PDF, humanizar, historial en el navegador |
+| `/precios` | Plan Gratis (disponible) y planes Estudiante y Plus (próximamente) |
+| `/login`, `/register` | Cuentas próximamente, con lista de espera |
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/`: páginas.
+- `src/components/`: barra de navegación, marco de página, lista de espera y pantalla de cuentas.
+- `src/components/generador/`: integración del generador.
+  - `marcado.ts`, `logica.js` y `promptcraft.css` se **generan** desde `referencia/promptcraft-2.html` con `node scripts/convertir-promptcraft.mjs referencia/promptcraft-2.html src/components/generador`. Para cambiar el generador, edita la referencia o el script y vuelve a generar.
+  - `Generador.tsx` monta el generador y sincroniza la categoría con la URL.
+- `referencia/promptcraft-2.html`: versión original de Promptcraft v2.1 (no se modifica).
+- `docs/arquitectura-multiagente.md`: diseño del sistema de agentes (todavía no implementado en la app).
+- `tools/pruebas-multiagente/`: banco de pruebas de los agentes. No forma parte de la app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notas
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- El modo **Agentes de IA** aparece en el generador como "Próximamente" y no hace llamadas a ninguna API.
+- El historial y los favoritos se guardan en `localStorage` (clave `echoforge-ai_favoritos`).
+- pdf.js (`pdfjs-dist`) se sirve desde la propia app y se carga solo al leer un PDF. El texto se extrae en el navegador.
+- La lista de espera envía el correo a Formspree, el mismo formulario que usaba Promptcraft.
