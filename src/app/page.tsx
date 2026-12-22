@@ -2,23 +2,23 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 
 const categorias = [
-  { emoji: "🖼️", nombre: "Imágenes", desc: "Retratos, productos, logos, arte conceptual" },
-  { emoji: "✍️", nombre: "Texto", desc: "Ensayos, correos, contenido creativo" },
-  { emoji: "📄", nombre: "Documentos", desc: "Tesis, reportes, propuestas, fichas" },
-  { emoji: "🎬", nombre: "Video", desc: "Clips, animaciones, cinematografía" },
-  { emoji: "💻", nombre: "Código", desc: "Scripts, apps, APIs, bases de datos" },
-  { emoji: "📊", nombre: "Excel", desc: "Presupuestos, dashboards, fórmulas" },
-  { emoji: "🎨", nombre: "Canva", desc: "Posts, presentaciones, flyers, logos" },
-  { emoji: "🌐", nombre: "General", desc: "Análisis, FODA, brainstorm, opiniones" },
+  { cat: "imagen", emoji: "🖼️", nombre: "Imágenes", desc: "Retratos, productos, logos, arte conceptual" },
+  { cat: "texto", emoji: "✍️", nombre: "Texto", desc: "Ensayos, correos, contenido creativo" },
+  { cat: "documento", emoji: "📄", nombre: "Documentos", desc: "Tesis, reportes, propuestas, fichas" },
+  { cat: "video", emoji: "🎬", nombre: "Video", desc: "Clips, animaciones, cinematografía" },
+  { cat: "codigo", emoji: "💻", nombre: "Código", desc: "Scripts, apps, APIs, bases de datos" },
+  { cat: "excel", emoji: "📊", nombre: "Excel", desc: "Presupuestos, dashboards, fórmulas" },
+  { cat: "canva", emoji: "🎨", nombre: "Canva", desc: "Posts, presentaciones, flyers, logos" },
+  { cat: "general", emoji: "🌐", nombre: "General", desc: "Análisis, FODA, brainstorm, opiniones" },
 ];
 
 const features = [
-  { n: "01", icon: "🤖", title: "Agentes de IA", desc: "5 agentes que analizan, cuestionan y optimizan tu prompt. Resultado superior al manual.", tag: "PLAN PRO", tagColor: "text-purple" },
-  { n: "02", icon: "🛡️", title: "Anti-detector", desc: "Humaniza con alta perplexidad y burstiness para evitar GPTZero, Turnitin y similares.", tag: "PLAN PRO", tagColor: "text-purple" },
+  { n: "01", icon: "🤖", title: "Agentes de IA", desc: "5 agentes que analizan, cuestionan y optimizan tu prompt. Resultado superior al manual.", tag: "PRÓXIMAMENTE", tagColor: "text-purple" },
+  { n: "02", icon: "🛡️", title: "Anti-detector", desc: "Humaniza con alta perplexidad y burstiness para evitar GPTZero, Turnitin y similares.", tag: "GRATIS", tagColor: "text-green" },
   { n: "03", icon: "📎", title: "Lector de PDF", desc: "Sube tu PDF y su contenido se incluye automáticamente como contexto en el prompt.", tag: "GRATIS", tagColor: "text-green" },
   { n: "04", icon: "🔒", title: "Protección facial", desc: "El prompt protege el rostro de personas reales con instrucciones específicas por IA.", tag: "GRATIS", tagColor: "text-green" },
   { n: "05", icon: "🎓", title: "Tesis académica", desc: "Licenciatura, Maestría y Doctorado — cada nivel con campos y metodología específica.", tag: "GRATIS", tagColor: "text-green" },
-  { n: "06", icon: "☁️", title: "Nube y sync", desc: "Guarda tus mejores prompts en la nube y accede desde cualquier dispositivo.", tag: "PLAN PRO", tagColor: "text-purple" },
+  { n: "06", icon: "☁️", title: "Nube y sync", desc: "Guarda tus mejores prompts en la nube y accede desde cualquier dispositivo.", tag: "PRÓXIMAMENTE", tagColor: "text-purple" },
 ];
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
         <div className="px-8 md:px-16 py-20 flex flex-col justify-center border-r border-border">
           <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/10 rounded-full px-3.5 py-1.5 mb-7 w-fit">
             <div className="w-[7px] h-[7px] rounded-full bg-green animate-pulse-dot" />
-            <span className="font-mono text-[11px] text-t2 tracking-wide">ECHOFORGE AI v2.0 · inspired by XA</span>
+            <span className="font-mono text-[11px] text-t2 tracking-wide">ECHOFORGE AI v2.1 · inspired by XA</span>
           </div>
 
           <h1 className="font-display text-[38px] md:text-[58px] font-bold leading-[1.05] tracking-tight mb-5">
@@ -52,7 +52,7 @@ export default function Home() {
 
           <div className="flex gap-3 flex-wrap mb-9">
             <Link
-              href="/register"
+              href="/generador"
               className="px-7 py-3.5 rounded-xl text-[15px] font-bold text-white shadow-[0_6px_28px_rgba(167,139,250,0.35)] hover:-translate-y-0.5 transition-transform"
               style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc)" }}
             >
@@ -118,12 +118,13 @@ export default function Home() {
               <div className="bg-bg border border-border rounded-lg px-3.5 py-3 font-mono text-[11px] text-t3 mb-2.5">
                 Foto de producto de tenis deportivos, fondo blanco...
               </div>
-              <button
-                className="w-full py-2.5 rounded-lg text-white text-[13px] font-semibold"
+              <Link
+                href="/generador?cat=imagen"
+                className="block text-center w-full py-2.5 rounded-lg text-white text-[13px] font-semibold"
                 style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc)" }}
               >
                 ⚡ Generar Prompt
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -185,14 +186,15 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-7">
             {categorias.map((c) => (
-              <div
+              <Link
                 key={c.nombre}
+                href={`/generador?cat=${c.cat}`}
                 className="bg-card border border-border rounded-xl p-5 cursor-pointer hover:-translate-y-1 hover:border-border2 transition-all"
               >
                 <div className="text-[24px] mb-2.5">{c.emoji}</div>
                 <div className="font-display text-[15px] font-semibold mb-1">{c.nombre}</div>
                 <div className="text-xs text-t3">{c.desc}</div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -211,10 +213,10 @@ export default function Home() {
             <h3 className="font-display text-[28px] md:text-[32px] font-bold tracking-tight mb-2">
               Empieza hoy — es gratis
             </h3>
-            <p className="text-sm text-t3">by Ponce Zaragoza · inspired by XA · v2.0 · 2026</p>
+            <p className="text-sm text-t3">by Ponce Zaragoza · inspired by XA · v2.1 · 2026</p>
           </div>
           <Link
-            href="/register"
+            href="/generador"
             className="px-7 py-3.5 rounded-xl text-[15px] font-bold text-white"
             style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc)" }}
           >

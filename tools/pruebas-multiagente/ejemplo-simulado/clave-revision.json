@@ -1,0 +1,52 @@
+{
+ "P1-codigo-backend": {
+  "A": "referencia",
+  "B": "escalonada",
+  "C": "base"
+ },
+ "P2-codigo-script": {
+  "A": "referencia",
+  "B": "escalonada",
+  "C": "base"
+ },
+ "P3-documento-tesis": {
+  "A": "referencia",
+  "B": "escalonada",
+  "C": "base"
+ },
+ "P4-documento-reporte": {
+  "A": "referencia",
+  "B": "base",
+  "C": "escalonada"
+ },
+ "P5-general-foda": {
+  "A": "escalonada",
+  "B": "referencia",
+  "C": "base"
+ },
+ "P6-excel-presupuesto": {
+  "A": "referencia",
+  "B": "escalonada",
+  "C": "base"
+ },
+ "P7-texto-academico": {
+  "A": "escalonada",
+  "B": "referencia",
+  "C": "base"
+ },
+ "P8-imagen-retrato": {
+  "A": "referencia",
+  "B": "base",
+  "C": "escalonada"
+ },
+ "P9-video": {
+  "A": "escalonada",
+  "B": "referencia",
+  "C": "base"
+ },
+ "P10-canva-post": {
+  "A": "base",
+  "B": "referencia",
+  "C": "escalonada"
+ }
+}
