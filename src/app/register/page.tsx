@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MarcoPagina from "@/components/MarcoPagina";
 import CuentaProximamente from "@/components/CuentaProximamente";
 
-export const metadata: Metadata = { title: "Crear cuenta · EchoForge AI" };
+export const metadata: Metadata = { title: "Crear cuenta" };
 
 export default function Pagina() {
   return (

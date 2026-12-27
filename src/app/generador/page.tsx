@@ -3,7 +3,8 @@ import MarcoPagina from "@/components/MarcoPagina";
 import Generador from "@/components/generador/Generador";
 
 export const metadata: Metadata = {
-  title: "Generador de prompts · EchoForge AI",
+  title: "Generador de prompts",
+  alternates: { canonical: "/generador" },
   description: "Elige la categoría, la IA destino y los detalles de tu tarea, y obtén un prompt profesional listo para copiar.",
 };
 

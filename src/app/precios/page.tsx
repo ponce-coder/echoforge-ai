@@ -4,7 +4,8 @@ import MarcoPagina from "@/components/MarcoPagina";
 import ListaEspera from "@/components/ListaEspera";
 
 export const metadata: Metadata = {
-  title: "Precios · EchoForge AI",
+  title: "Precios",
+  alternates: { canonical: "/precios" },
   description: "El generador de prompts es gratuito. Los planes con agentes de IA llegarán próximamente.",
 };
 
@@ -77,7 +78,7 @@ export default function PaginaPrecios() {
           ))}
         </div>
 
-        <div className="mx-auto mt-12 max-w-[520px] rounded-2xl border border-border2 bg-card p-7 text-center">
+        <div id="lista-espera" className="mx-auto mt-12 max-w-[520px] scroll-mt-24 rounded-2xl border border-border2 bg-card p-7 text-center">
           <h2 className="mb-2 font-display text-lg font-semibold">¿Quieres enterarte del lanzamiento?</h2>
           <p className="mb-5 text-sm text-t2">Te escribimos una sola vez, cuando los planes estén disponibles.</p>
           <ListaEspera origen="Página /precios EchoForge AI" />

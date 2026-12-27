@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import Pie from "@/components/Pie";
 
 const categorias = [
   { cat: "imagen", emoji: "🖼️", nombre: "Imágenes", desc: "Retratos, productos, logos, arte conceptual" },
@@ -66,25 +67,14 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="flex">
-              {["SP", "JR", "AM", "LG"].map((i, idx) => (
-                <div
-                  key={i}
-                  className="w-[30px] h-[30px] rounded-full border-2 border-bg flex items-center justify-center text-[11px] font-bold text-white"
-                  style={{
-                    marginLeft: idx === 0 ? 0 : -8,
-                    background: ["#7c3aed", "#0d9488", "#d97706", "#dc2626"][idx],
-                  }}
-                >
-                  {i}
-                </div>
-              ))}
-            </div>
-            <div className="text-[13px] text-t3">
-              <strong className="text-t1">128+ usuarios</strong> ya generando prompts
-            </div>
-          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-t3">
+            {["100 % gratis", "Sin registro", "Funciona en tu navegador"].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <span className="text-green" aria-hidden>✓</span>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="px-6 md:px-12 py-14 flex items-center justify-center bg-white/[0.015]">
@@ -220,10 +210,11 @@ export default function Home() {
             className="px-7 py-3.5 rounded-xl text-[15px] font-bold text-white"
             style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc)" }}
           >
-            Crear cuenta gratis →
+            Usar el generador gratis →
           </Link>
         </div>
       </div>
+      <Pie />
     </div>
   );
 }

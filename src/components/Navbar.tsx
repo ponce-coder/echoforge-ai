@@ -42,10 +42,10 @@ export default function Navbar({ variant = "guest" }: NavbarProps) {
           </div>
           <div className="flex items-center gap-2">
             <Link
-              href="/login"
+              href="/precios#lista-espera"
               className="hidden sm:inline-block px-4 py-2 text-[13px] font-medium text-t2 border border-border2 rounded-lg hover:border-purple hover:text-t1 transition-all"
             >
-              Iniciar sesión
+              Lista de espera
             </Link>
             <Link
               href="/generador"

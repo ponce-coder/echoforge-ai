@@ -1,10 +1,35 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { NOMBRE_SITIO, URL_SITIO } from "@/lib/sitio";
 import "./globals.css";
 
+const descripcion =
+  "Genera prompts profesionales para ChatGPT, Claude, Gemini, Midjourney y más de 30 IAs en segundos. Gratis, sin registro y sin saber prompt engineering.";
+
 export const metadata: Metadata = {
-  title: "EchoForge AI — Generador de prompts para cualquier IA",
-  description:
-    "Genera prompts profesionales y detallados para cualquier IA en segundos. Sin saber prompt engineering. by Ponce Zaragoza — inspired by XA",
+  metadataBase: new URL(URL_SITIO),
+  title: {
+    default: "EchoForge AI — Generador de prompts para cualquier IA",
+    template: "%s · EchoForge AI",
+  },
+  description: descripcion,
+  applicationName: NOMBRE_SITIO,
+  authors: [{ name: "Ponce Zaragoza" }],
+  keywords: ["generador de prompts", "prompts", "ChatGPT", "Claude", "Gemini", "Midjourney", "prompt engineering", "IA", "estudiantes"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: NOMBRE_SITIO,
+    url: "/",
+    title: "EchoForge AI — Generador de prompts para cualquier IA",
+    description: descripcion,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EchoForge AI — Generador de prompts para cualquier IA",
+    description: descripcion,
+  },
 };
 
 export default function RootLayout({
@@ -14,7 +39,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-bg text-t1">{children}</body>
+      <body className="min-h-full flex flex-col bg-bg text-t1">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
