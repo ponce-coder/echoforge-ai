@@ -18,7 +18,11 @@ export default function CuentaNav() {
         <Link href="/cuenta" className="hidden px-3 py-2 text-[13px] font-medium text-t2 hover:text-t1 sm:inline-block">
           Mi cuenta
         </Link>
-        <UserButton />
+        <UserButton>
+          <UserButton.MenuItems>
+            <UserButton.Link label="Mi cuenta y créditos" labelIcon={<span aria-hidden>✨</span>} href="/cuenta" />
+          </UserButton.MenuItems>
+        </UserButton>
       </Show>
     </>
   );
