@@ -33,7 +33,7 @@ El modo Agentes mejora el prompt que genera la plantilla. Varios agentes de IA l
 | Planes | Gratis, Estudiante (40 créditos) y Plus (80 créditos), en MXN (sección 10) |
 | Pruebas | Etapa comparativa autorizada hasta **US$ 12,60 como máximo**, sin excepciones. Los US$ 70 de crédito no se gastan de golpe: se avanza por etapas |
 
-En el generador, el nivel de humanización "Anti-detector" se mantiene **gratis**, igual que en Promptcraft v2.1. Es una función de plantilla, no un agente.
+En el generador, el nivel máximo de humanización se llama **"Voz propia"** (antes "Anti-detector") y sigue siendo **gratis**. Desde el 2026-12-27 aplica D3 también a la plantilla: pide un texto natural y con voz propia, deja marcas `[COMPLETAR: …]` para las ideas del autor y prohíbe inventar datos, anécdotas o errores; ya no tiene el objetivo de evadir detectores. Es una función de plantilla, no un agente.
 
 ## 3. Modelos y precios
 

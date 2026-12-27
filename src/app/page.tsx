@@ -15,7 +15,7 @@ const categorias = [
 
 const features = [
   { n: "01", icon: "🤖", title: "Agentes de IA", desc: "5 agentes que analizan, cuestionan y optimizan tu prompt. Resultado superior al manual.", tag: "PRÓXIMAMENTE", tagColor: "text-purple" },
-  { n: "02", icon: "🛡️", title: "Anti-detector", desc: "Humaniza con alta perplexidad y burstiness para evitar GPTZero, Turnitin y similares.", tag: "GRATIS", tagColor: "text-green" },
+  { n: "02", icon: "🖋️", title: "Humanizador", desc: "Pide a la IA un texto natural y con voz propia, que deja espacios para tus ideas en lugar de inventarlas.", tag: "GRATIS", tagColor: "text-green" },
   { n: "03", icon: "📎", title: "Lector de PDF", desc: "Sube tu PDF y su contenido se incluye automáticamente como contexto en el prompt.", tag: "GRATIS", tagColor: "text-green" },
   { n: "04", icon: "🔒", title: "Protección facial", desc: "El prompt protege el rostro de personas reales con instrucciones específicas por IA.", tag: "GRATIS", tagColor: "text-green" },
   { n: "05", icon: "🎓", title: "Tesis académica", desc: "Licenciatura, Maestría y Doctorado — cada nivel con campos y metodología específica.", tag: "GRATIS", tagColor: "text-green" },

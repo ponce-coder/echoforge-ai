@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { ruta: "/precios", prioridad: 0.7 },
     { ruta: "/privacidad", prioridad: 0.3 },
     { ruta: "/terminos", prioridad: 0.3 },
+    { ruta: "/cookies", prioridad: 0.3 },
   ];
   return paginas.map(({ ruta, prioridad }) => ({ url: `${URL_SITIO}${ruta}`, changeFrequency: "monthly", priority: prioridad }));
 }

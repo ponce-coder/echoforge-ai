@@ -52,8 +52,8 @@ export default function ListaEspera({ origen }: { origen: string }) {
         </button>
       </div>
       <p className="text-[11px] leading-relaxed text-t3">
-        Usaremos tu correo solo para avisarte del lanzamiento. Consulta el{" "}
-        <Link href="/privacidad" className="text-cyan hover:underline">aviso de privacidad</Link>.
+        Al enviar tu correo aceptas que lo usemos solo para avisarte del lanzamiento, según el{" "}
+        <Link href="/privacidad" className="text-cyan hover:underline">aviso de privacidad</Link>. Puedes darte de baja cuando quieras.
       </p>
       {estado === "invalido" && <p className="text-xs text-pink">Escribe un correo válido.</p>}
       {estado === "error" && <p className="text-xs text-pink">Hubo un error al enviar. Inténtalo de nuevo.</p>}

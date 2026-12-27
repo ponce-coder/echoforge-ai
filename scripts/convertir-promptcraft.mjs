@@ -65,6 +65,11 @@ html = html.replace(/\b(on(?:click|change|drop|dragover|dragleave))="(?!event\.|
 const faltan = [...html.matchAll(/\bon\w+="(?!EF\.|document\.getElementById\('pdf-input'\)\.click\(\))[^"]*"/g)].map((m) => m[0]);
 if (faltan.length) throw new Error("manejadores sin convertir: " + faltan.join(" | "));
 
+// Humanizador (decisión D3): el nivel máximo busca naturalidad y voz propia, no evadir detectores de IA.
+html = html.split('<small>Menos plantilla, más natural — incluye modo 🛡️ Anti-detector</small>').join('<small>Menos plantilla, más natural — incluye el nivel 🖋️ Voz propia</small>');
+html = html.split('<option value="antidetector">🛡️ Anti-detector — máxima humanización</option>').join('<option value="antidetector">🖋️ Voz propia — máxima naturalidad</option>');
+if (/Anti-detector/.test(html)) throw new Error("quedó una mención a «Anti-detector» en el marcado");
+
 // ---------- Lógica ----------
 const iniEstado = idx(/^\/\/ ── Estado global/), iniConAg = idx(/^async function generarConAgentes/);
 const iniEjec = idx(/^function _ejecutarGeneracion/), iniGuardar = idx(/^\/\/ ── GUARDAR EN HISTORIAL/), iniRender = idx(/^\/\/ ── RENDERIZAR HISTORIAL/);
@@ -112,6 +117,26 @@ j = reemplazar(j, "    if (typeof pdfjsLib === 'undefined') {", "    await carga
 j = reemplazar(j, "function copiarTextoPDF() {\n  if (!PDF_TEXTO) return;\n  navigator.clipboard.writeText(PDF_TEXTO).then(() => {\n    const btn = event.target;",
   "function copiarTextoPDF(evento) {\n  if (!PDF_TEXTO) return;\n  const btn = evento && evento.currentTarget;\n  navigator.clipboard.writeText(PDF_TEXTO).then(() => {\n    if (!btn) return;");
 j = reemplazar(j, "function pdfDrop(e) {", "function pdfDragLeave(e) {\n  document.getElementById('pdf-dropzone').style.borderColor = 'var(--border2)';\n  document.getElementById('pdf-dropzone').style.background  = 'transparent';\n}\n\nfunction pdfDrop(e) {");
+// Humanizador (decisión D3): sin objetivo de evadir detectores, sin errores intencionales ni anécdotas inventadas.
+{
+  const ini = j.indexOf("  antidetector: [\n    'OBJETIVO PRINCIPAL");
+  const fin = j.indexOf("  ]\n};", ini);
+  if (ini < 0 || fin < 0) throw new Error("no se encontró el nivel antidetector del humanizador");
+  const vozPropia = [
+    "El objetivo es un texto natural, claro y con voz propia: que suene a una persona que entiende el tema, no a una plantilla.",
+    "Usa vocabulario variado y concreto; prefiere la palabra precisa a la genérica y evita muletillas como \"crucial\", \"fundamental\", \"es importante destacar\", \"cabe señalar\" o \"en el ámbito de\".",
+    "Alterna oraciones cortas y largas según lo pida cada idea, sin un patrón repetido.",
+    "Varía el inicio de cada párrafo y usa conectores solo cuando aporten; evita la cadena \"en primer lugar… además… por otro lado… finalmente\".",
+    "Prioriza párrafos bien enlazados sobre listas; usa listas solo si el contenido realmente es una enumeración.",
+    "Cuando haga falta una opinión, experiencia, ejemplo o dato que solo el autor puede aportar, NO lo inventes: deja una marca visible [COMPLETAR: …] para que el autor lo escriba.",
+    "No inventes citas, fuentes, cifras ni anécdotas personales.",
+    "No introduzcas errores a propósito: el texto debe ser correcto y fácil de leer.",
+    "El resultado es un borrador para que el autor lo revise, lo complete con sus propias ideas y respete las reglas de su escuela o trabajo.",
+  ];
+  j = j.slice(0, ini) + "  antidetector: [\n" + vozPropia.map((t) => "    " + JSON.stringify(t) + ",").join("\n") + "\n" + j.slice(fin);
+}
+j = reemplazar(j, "antidetector: '🛡️ Anti-detector — máxima humanización'", "antidetector: '🖋️ Voz propia — máxima naturalidad'");
+if (/GPTZero|Turnitin|Copyleaks|Anti-detector/.test(j)) throw new Error("quedó una mención a detectores de IA en la lógica");
 const nombres = [...new Set([...html.matchAll(/EF\.(\w+)/g)].map((m) => m[1]))];
 const logica = `/* eslint-disable */
 // @ts-nocheck
