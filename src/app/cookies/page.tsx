@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 const filas: { nombre: string; tipo: string; para: string; duracion: string; quien: string }[] = [
   { nombre: "echoforge-ai_favoritos", tipo: "Almacenamiento local (necesario)", para: "Guardar tu historial de prompts en este navegador.", duracion: "Hasta que limpies el historial o los datos del navegador", quien: "EchoForge AI" },
   { nombre: "echoforge-ai_preferencias", tipo: "Almacenamiento local (necesario)", para: "Recordar si aceptaste o rechazaste las estadísticas.", duracion: "Hasta que borres los datos del navegador", quien: "EchoForge AI" },
+  { nombre: "__session, __client_uat y similares", tipo: "Cookies necesarias (cuando las cuentas estén disponibles)", para: "Mantener tu sesión iniciada de forma segura.", duracion: "Mientras dure tu sesión", quien: "Clerk, Inc." },
   { nombre: "Vercel Web Analytics", tipo: "Estadísticas (opcional, sin cookies)", para: "Contar visitas y páginas vistas de forma anónima y agregada.", duracion: "No guarda nada en tu dispositivo; el identificador anónimo se renueva cada día", quien: "Vercel Inc." },
 ];
 
@@ -82,8 +83,10 @@ export default function Cookies() {
         <Lista>
           <li><strong className="text-t1">Google Fonts</strong>, para descargar las tipografías. Google recibe tu dirección IP como en cualquier descarga.</li>
           <li><strong className="text-t1">Formspree</strong>, solo si envías tu correo a la lista de espera.</li>
+          <li><strong className="text-t1">Clerk</strong>, cuando inicias sesión (cuando las cuentas estén disponibles).</li>
+          <li><strong className="text-t1">Stripe</strong>, solo si contratas un plan: el pago se hace en su página segura, con sus propias cookies para prevenir fraudes.</li>
         </Lista>
-        <p>Ninguno de los dos deja cookies de EchoForge AI en tu navegador.</p>
+        <p>Ninguno de ellos usa cookies de publicidad en EchoForge AI.</p>
       </Seccion>
 
       <Seccion titulo="5. Cómo cambiar tus preferencias">

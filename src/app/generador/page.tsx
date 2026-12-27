@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MarcoPagina from "@/components/MarcoPagina";
 import Generador from "@/components/generador/Generador";
+import MejorarConAgentes from "@/components/MejorarConAgentes";
 
 export const metadata: Metadata = {
   title: "Generador de prompts",
@@ -24,6 +25,7 @@ export default function PaginaGenerador() {
         <p className="mt-2 text-[15px] text-t2">Completa los pasos y obtén un prompt profesional listo para copiar.</p>
       </header>
       <Generador />
+      <MejorarConAgentes />
     </MarcoPagina>
   );
 }

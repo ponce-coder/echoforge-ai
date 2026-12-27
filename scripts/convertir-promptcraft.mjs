@@ -168,7 +168,7 @@ ${j.split("\n").map((l) => (l ? "  " + l : l)).join("\n")}
     const chip = document.querySelector('.pc .cat-chip[data-cat="' + opciones.categoriaInicial + '"]');
     if (chip) selectCat(chip);
   }
-  window.EF = { ${nombres.join(", ")} };
+  window.EF = { ${nombres.join(", ")}, estado: () => ({ categoria: STATE.categoria, ia: STATE.ia }) };
   return () => { delete window.EF; };
 }
 `;

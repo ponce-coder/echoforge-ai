@@ -20,7 +20,8 @@ export default function Generador() {
         const url = new URL(window.location.href);
         if (nueva) url.searchParams.set("cat", nueva);
         else url.searchParams.delete("cat");
-        window.history.replaceState(null, "", url);
+        // Al montar, la categoría ya viene en la URL: no se toca el historial mientras Next.js termina la navegación.
+        if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
       },
     });
   }, []);

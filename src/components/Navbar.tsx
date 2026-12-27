@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import CuentaNav from "@/components/CuentaNav";
 
 type NavbarProps = {
   variant?: "guest" | "logged";
@@ -41,6 +42,7 @@ export default function Navbar({ variant = "guest" }: NavbarProps) {
             </Link>
           </div>
           <div className="flex items-center gap-2">
+            <CuentaNav />
             <Link
               href="/precios#lista-espera"
               className="hidden sm:inline-block px-4 py-2 text-[13px] font-medium text-t2 border border-border2 rounded-lg hover:border-purple hover:text-t1 transition-all"
