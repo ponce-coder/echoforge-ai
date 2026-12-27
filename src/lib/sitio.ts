@@ -2,6 +2,7 @@
 export const NOMBRE_SITIO = "EchoForge AI";
 export const CORREO_CONTACTO = "santiagopzponce@gmail.com";
 export const RESPONSABLE = "Santiago Ponce Zaragoza";
+export const DOMICILIO = "Cuautitlán Izcalli, Estado de México, México";
 export const FECHA_LEGAL = "27 de diciembre de 2026";
 
 /**
