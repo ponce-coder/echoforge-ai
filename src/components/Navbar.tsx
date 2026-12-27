@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Show } from "@clerk/nextjs";
 import CuentaNav from "@/components/CuentaNav";
+import { clerkPublico } from "@/lib/servicios";
 
 type NavbarProps = {
   variant?: "guest" | "logged";
@@ -54,7 +56,14 @@ export default function Navbar({ variant = "guest" }: NavbarProps) {
               className="px-3.5 sm:px-4.5 py-2 text-[13px] font-semibold text-white rounded-lg shadow-[0_4px_16px_rgba(167,139,250,0.3)]"
               style={{ background: "linear-gradient(90deg,#22d3ee,#a78bfa,#f0abfc)" }}
             >
-              Empezar gratis →
+              {clerkPublico ? (
+                <>
+                  <Show when="signed-in">Ir al generador →</Show>
+                  <Show when="signed-out">Empezar gratis →</Show>
+                </>
+              ) : (
+                "Empezar gratis →"
+              )}
             </Link>
           </div>
         </>

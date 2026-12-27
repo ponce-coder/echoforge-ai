@@ -39,7 +39,8 @@ export async function ejecutar(entrada: Entrada, proveedor: Proveedor): Promise<
     pasos.push({ rol: "verificador", ok: v.resuelto, detalle: v.resuelto ? "objeciones resueltas" : `pendiente: ${v.pendientes.join(", ")}` });
     if (!v.resuelto) return { estado: "degradado", prompt: entrada.prompt, cambios: [], objeciones: cr.objeciones, pasos, ...comun };
     return { estado: "corregido", prompt: unirBloques(c2.prompt, bloques), cambios: [...c1.cambios, ...c2.cambios], objeciones: cr.objeciones, pasos, ...comun };
-  } catch {
+  } catch (e) {
+    if (e instanceof Error && e.name === "RechazoDeSeguridad") return degradado("La solicitud no pasó los filtros de seguridad; se entrega el prompt base.");
     return degradado("Un agente no respondió; se entrega el prompt base.");
   }
 }

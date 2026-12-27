@@ -11,9 +11,9 @@
 | Parte | Estado |
 |---|---|
 | Generador de prompts (plantillas, sin IA) | **En producción** en `/generador`. Gratis |
-| Modo Agentes en la app | Visible como "Próximamente". No hace llamadas |
 | Banco de pruebas (`tools/pruebas-multiagente/`) | Verificado en simulación, con las correcciones de la segunda auditoría |
 | Fase 2 en la app | **Base lista en modo simulado** (2026-12-27): `/api/agentes`, panel «Mejorar con agentes», cuentas con Clerk y pagos con Stripe, activables con claves. Ver `docs/fase-2-cuentas-y-pagos.md` |
+| Proveedor real en la app (`src/lib/agentes/real.ts`) | **Programado y probado con respuestas simuladas** (2026-12-27). Apagado hasta M1: se enciende con `AGENTES_MODO=real` y `ANTHROPIC_API_KEY` |
 | Etapa de pruebas reales M1 | **No iniciada.** Requiere tu aprobación expresa, acceso a la API y un límite de gasto en la consola |
 | Gasto real acumulado | **US$ 0,00** |
 

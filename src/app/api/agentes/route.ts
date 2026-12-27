@@ -1,5 +1,5 @@
 // POST /api/agentes — mejora un prompt con el flujo de agentes (Modo Inteligente / Profundo).
-// Hoy usa el proveedor simulado (costo US$ 0). Con Clerk configurado exige sesión y créditos.
+// Usa el proveedor simulado (costo US$ 0) salvo que AGENTES_MODO=real. Con Clerk configurado exige sesión y créditos.
 import { auth } from "@clerk/nextjs/server";
 import { ejecutar, MAX_CARACTERES } from "@/lib/agentes/motor";
 import { obtenerProveedor } from "@/lib/agentes/proveedor";
@@ -10,9 +10,10 @@ import { clerkConfigurado } from "@/lib/servicios";
 const error = (estado: number, mensaje: string) => Response.json({ error: mensaje }, { status: estado });
 const texto = (v: unknown, max: number) => (typeof v === "string" && v.trim() && v.length <= max ? v : null);
 
+export const maxDuration = 120;
+
 export async function POST(request: Request) {
-  const proveedor = obtenerProveedor();
-  if (!proveedor) return error(503, "Los agentes de IA todavía no están habilitados.");
+  if (!obtenerProveedor("inteligente")) return error(503, "Los agentes de IA todavía no están habilitados.");
 
   let cuerpo: Record<string, unknown>;
   try {
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
   if (!prompt) return error(400, `Genera primero un prompt (máximo ${MAX_CARACTERES.toLocaleString("es-MX")} caracteres).`);
   if (!categoria || !ia || !modo) return error(400, "Faltan la categoría, la IA destino o el modo.");
   const entrada: Entrada = { prompt, categoria, ia, modo };
+  const proveedor = obtenerProveedor(modo)!;
 
   // Sin cuentas configuradas solo se permite la simulación, que no cuesta nada.
   if (!clerkConfigurado()) {
@@ -40,6 +42,10 @@ export async function POST(request: Request) {
   if (!reserva.ok) return error(reserva.estado, reserva.motivo);
 
   const resultado = await ejecutar(entrada, proveedor);
+  if (proveedor.registro) {
+    // Registro de costos sin contenido del usuario (sección 9 de la arquitectura).
+    console.log(JSON.stringify({ evento: "agentes", modo, estado: resultado.estado, costoUSD: Number(proveedor.registro.costoUSD.toFixed(6)), pasos: proveedor.registro.pasos }));
+  }
   if (resultado.estado === "degradado") {
     await devolverCreditos(userId, modo);
     return Response.json({ ...resultado, creditos: 0, restantes: reserva.cuenta.restantes + resultado.creditos });

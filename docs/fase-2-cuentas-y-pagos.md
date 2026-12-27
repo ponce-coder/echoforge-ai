@@ -6,9 +6,9 @@ Fecha: 27 de diciembre de 2026.
 
 | Pieza | Estado |
 |---|---|
-| Agentes de IA (`/api/agentes` y el panel «Mejorar con agentes» en `/generador`) | **Listo, en modo simulado.** No llama a ninguna IA y cuesta US$ 0. El modo real llega con la etapa M1, que necesita tu aprobación expresa |
-| Cuentas (Clerk) | **Listo en el código.** Se activa cuando agregues las claves en Vercel |
-| Pagos (Stripe) | **Listo en el código.** Se activa cuando agregues las claves en Vercel (también requiere Clerk) |
+| Agentes de IA (`/api/agentes` y el panel «Mejorar con agentes» en `/generador`) | **En producción, en modo simulado.** El modo real (API de Claude) ya está programado y probado con respuestas simuladas, pero **apagado**: se enciende con la etapa M1 (sección 4), que necesita tu aprobación expresa |
+| Cuentas (Clerk) | **Activas** desde el 27 de diciembre de 2026 (instancia de desarrollo) |
+| Pagos (Stripe) | **Activos en modo de prueba** desde el 27 de diciembre de 2026. Compra de prueba del plan Estudiante verificada de punta a punta |
 
 Sin claves, el sitio sigue igual que hoy: generador gratis, `/login` y `/register` con la lista de espera, y Precios con «Disponible pronto».
 
@@ -60,6 +60,7 @@ Sin claves, el sitio sigue igual que hoy: generador gratis, `/login` y `/registe
    - `STRIPE_PRECIO_PLUS`
 
    Luego vuelve a desplegar.
+   **Ojo:** el valor de `STRIPE_PRECIO_…` es el ID del **precio** (`price_…`), no el del producto (`prod_…`). Está en la página del producto → sección «Precios» → el renglón del precio.
 6. Prueba con la tarjeta `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC.
 7. Para cobrar de verdad:
    - Activa la cuenta con tu RFC y tu cuenta bancaria.
@@ -72,6 +73,26 @@ Sin claves, el sitio sigue igual que hoy: generador gratis, `/login` y `/registe
   - si los precios deben incluir IVA y cómo vas a facturar (CFDI).
 - La etapa M1 (agentes reales) sigue pendiente. Mientras tanto, el panel muestra «Demostración» y no cobra nada aunque tengas Stripe activo.
   - **Candado de venta:** con claves de prueba de Stripe (`sk_test_`) puedes ensayar todo el cobro. Con claves reales (`sk_live_`), el sitio **no vende planes** mientras los agentes sigan en modo simulado: Precios sigue mostrando «Disponible pronto» y el checkout responde que los planes aún no están a la venta.
+
+### 4. Activar los agentes reales (etapa M1)
+El código ya está listo. Sigue la ruta escalonada «Haiku primero» de `docs/arquitectura-multiagente.md`:
+
+| Modo | Constructor | Crítico | Corrector y verificador |
+|---|---|---|---|
+| Inteligente (1 crédito) | Haiku 5.5 · low | Sonnet 5.5 · low | Sonnet 5.5 · low |
+| Profundo (3 créditos, plan Plus) | Sonnet 5.5 · low | Opus 5.5 · low | Opus 5.5 · low |
+
+- Los errores transitorios se reintentan hasta 2 veces con el mismo modelo. Un rechazo por seguridad no se reintenta: se entrega el prompt base y se devuelven los créditos (decisión D4).
+- Cada ejecución deja en los registros de Vercel una línea `{"evento":"agentes",…}` con los modelos, los tokens y el costo en US$. No guarda el contenido del usuario.
+- Sin cuentas configuradas, el modo real no se ejecuta.
+
+Pasos, **solo cuando apruebes la etapa M1**:
+1. En console.anthropic.com crea la organización, compra créditos y fija un **límite de gasto mensual** (por ejemplo US$ 15).
+2. Crea una clave de API y guárdala en Vercel como `ANTHROPIC_API_KEY` (Producción, secreta).
+3. Cambia `AGENTES_MODO` a `real` en Vercel y vuelve a desplegar.
+4. Haz unas pruebas con tu cuenta y revisa en los registros el costo de cada ejecución antes de abrir la venta.
+
+Para apagarlo en cualquier momento, regresa `AGENTES_MODO` a `simulado` y vuelve a desplegar.
 
 ## Límites conocidos
 - La reserva de créditos lee y escribe los metadatos de Clerk sin bloqueo. Dos ejecuciones simultáneas de la misma persona podrían contarse como una. Con el modo real se puede pasar a un almacén con operaciones atómicas.
