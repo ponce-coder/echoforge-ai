@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AvisoCookies from "@/components/AvisoCookies";
 import Estadisticas from "@/components/Estadisticas";
+import ProveedorCuentas from "@/components/ProveedorCuentas";
 import { NOMBRE_SITIO, URL_SITIO } from "@/lib/sitio";
 import "./globals.css";
 
@@ -41,9 +42,11 @@ export default function RootLayout({
   return (
     <html lang="es" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-bg text-t1">
-        {children}
-        <AvisoCookies />
-        <Estadisticas />
+        <ProveedorCuentas>
+          {children}
+          <AvisoCookies />
+          <Estadisticas />
+        </ProveedorCuentas>
       </body>
     </html>
   );

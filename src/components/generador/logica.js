@@ -1706,6 +1706,6 @@ export function montarGenerador(opciones = {}) {
     const chip = document.querySelector('.pc .cat-chip[data-cat="' + opciones.categoriaInicial + '"]');
     if (chip) selectCat(chip);
   }
-  window.EF = { selectCat, toggleImagenFields, togglePersonas, toggleTextoTonoFields, toggleHumanizarNivel, toggleDocTipoFields, updateNivelAcademico, selectNivelTesis, toggleVidPersonas, toggleCodigoFields, toggleGeneralFields, toggleExcelFields, toggleCanvaFields, generarPrompt, copiarPrompt, guardarHistorial, resetTodo, pdfDragOver, pdfDragLeave, pdfDrop, pdfFileSelected, copiarTextoPDF, agregarPDFalPrompt, limpiarPDF, limpiarHistorial };
+  window.EF = { selectCat, toggleImagenFields, togglePersonas, toggleTextoTonoFields, toggleHumanizarNivel, toggleDocTipoFields, updateNivelAcademico, selectNivelTesis, toggleVidPersonas, toggleCodigoFields, toggleGeneralFields, toggleExcelFields, toggleCanvaFields, generarPrompt, copiarPrompt, guardarHistorial, resetTodo, pdfDragOver, pdfDragLeave, pdfDrop, pdfFileSelected, copiarTextoPDF, agregarPDFalPrompt, limpiarPDF, limpiarHistorial, estado: () => ({ categoria: STATE.categoria, ia: STATE.ia }) };
   return () => { delete window.EF; };
 }

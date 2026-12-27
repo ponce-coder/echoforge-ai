@@ -36,11 +36,13 @@ export default function Privacidad() {
       <Seccion titulo="2. Datos personales que tratamos">
         <Lista>
           <li><T>Lista de espera:</T> tu correo electrónico y la página desde la que te registraste, solo si decides enviarlos.</li>
+          <li><T>Cuenta de usuario</T> (cuando las cuentas estén disponibles y decidas crear una): nombre, correo, foto de perfil si inicias sesión con Google, plan contratado y créditos usados.</li>
+          <li><T>Pagos</T> (si contratas un plan): el procesador de pagos recibe tu tarjeta u otro medio de pago; nosotros solo vemos el estado de tu suscripción y tus facturas, nunca el número completo de tu tarjeta.</li>
           <li><T>Comunicaciones:</T> los datos que incluyas si nos escribes por correo (por ejemplo, tu nombre).</li>
           <li><T>Datos técnicos:</T> dirección IP, tipo de navegador y dispositivo, páginas visitadas, país aproximado y fecha y hora, que registran nuestro proveedor de alojamiento y, si no lo rechazas, el servicio de estadísticas.</li>
         </Lista>
         <p>
-          <T>No tratamos datos personales sensibles</T> ni datos financieros o patrimoniales. No hay cuentas de usuario por ahora.
+          <T>No tratamos datos personales sensibles</T> y no almacenamos datos completos de tarjetas.
         </p>
       </Seccion>
 
@@ -60,6 +62,8 @@ export default function Privacidad() {
         <p><T>Finalidades primarias</T> (necesarias para el servicio que pides):</p>
         <Lista>
           <li>Avisarte del lanzamiento de los planes con Agentes de IA y de las cuentas de usuario, si te uniste a la lista de espera.</li>
+          <li>Crear y administrar tu cuenta, darte acceso a los agentes de IA y llevar la cuenta de tus créditos.</li>
+          <li>Cobrar tu suscripción, emitir comprobantes y atender aclaraciones de pago.</li>
           <li>Responder tus dudas, solicitudes y reportes.</li>
           <li>Mantener el sitio en funcionamiento, protegerlo contra abusos y atender requerimientos de autoridad.</li>
         </Lista>
@@ -78,6 +82,8 @@ export default function Privacidad() {
         <Lista>
           <li><T>Vercel Inc.</T> (Estados Unidos): alojamiento del sitio y estadísticas de visitas sin cookies.</li>
           <li><T>Formspree</T> (Estados Unidos): recepción de los correos de la lista de espera.</li>
+          <li><T>Clerk, Inc.</T> (Estados Unidos): inicio de sesión y administración de cuentas, cuando estén disponibles.</li>
+          <li><T>Stripe, Inc.</T> (Estados Unidos): procesamiento de pagos y suscripciones, cuando estén disponibles.</li>
           <li><T>Google LLC</T> (Estados Unidos): entrega de las tipografías (Google Fonts); tu navegador les solicita los archivos de fuentes.</li>
         </Lista>
         <p>
