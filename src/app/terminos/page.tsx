@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Lista, PaginaLegal, Seccion } from "@/components/PaginaLegal";
-import { CORREO_CONTACTO, RESPONSABLE } from "@/lib/sitio";
+import { CORREO_CONTACTO, DOMICILIO, RESPONSABLE } from "@/lib/sitio";
 
 export const metadata: Metadata = {
   title: "Términos y condiciones",
@@ -26,7 +26,7 @@ export default function Terminos() {
     >
       <Seccion titulo="1. Aceptación y titular">
         <p>
-          Estos términos regulan el uso del sitio y del generador EchoForge AI (el «Servicio»), cuyo titular es {RESPONSABLE} (el
+          Estos términos regulan el uso del sitio y del generador EchoForge AI (el «Servicio»), cuyo titular es {RESPONSABLE}, con domicilio en {DOMICILIO} (el
           «Titular»). Al usar el Servicio aceptas estos términos, el <Link href="/privacidad" className="text-cyan hover:underline">Aviso de privacidad</Link> y
           la <Link href="/cookies" className="text-cyan hover:underline">Política de cookies</Link>. Si no estás de acuerdo, no uses el Servicio.
         </p>
@@ -180,7 +180,7 @@ export default function Terminos() {
       <Seccion titulo="19. Ley aplicable y jurisdicción">
         <p>
           Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a los
-          tribunales competentes de México, sin perjuicio del derecho de las personas consumidoras a acudir a la Procuraduría Federal del
+          tribunales competentes con sede en Cuautitlán Izcalli, Estado de México, sin perjuicio del derecho de las personas consumidoras a acudir a la Procuraduría Federal del
           Consumidor (Profeco). Antes de cualquier reclamo te invitamos a escribirnos para buscar una solución.
         </p>
       </Seccion>

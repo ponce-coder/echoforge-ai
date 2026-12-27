@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BotonPreferencias from "@/components/BotonPreferencias";
 import { Lista, PaginaLegal, Seccion } from "@/components/PaginaLegal";
-import { CORREO_CONTACTO, RESPONSABLE } from "@/lib/sitio";
+import { CORREO_CONTACTO, DOMICILIO, RESPONSABLE } from "@/lib/sitio";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
@@ -27,7 +27,7 @@ export default function Privacidad() {
     >
       <Seccion titulo="1. Identidad del responsable">
         <p>
-          {RESPONSABLE}, titular de EchoForge AI (el «Responsable»), es responsable del tratamiento de tus datos personales conforme a
+          {RESPONSABLE}, titular de EchoForge AI (el «Responsable»), con domicilio en {DOMICILIO}, es responsable del tratamiento de tus datos personales conforme a
           la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable. Para cualquier
           asunto relacionado con este aviso, el medio de contacto es el correo <Correo />.
         </p>
