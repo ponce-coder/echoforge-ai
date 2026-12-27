@@ -1,7 +1,7 @@
 /** Datos públicos del sitio, compartidos por metadatos, páginas legales y pie. */
 export const NOMBRE_SITIO = "EchoForge AI";
 export const CORREO_CONTACTO = "santiagopzponce@gmail.com";
-export const RESPONSABLE = "Ponce Zaragoza, titular de EchoForge AI";
+export const RESPONSABLE = "Santiago Ponce Zaragoza";
 export const FECHA_LEGAL = "27 de diciembre de 2026";
 
 /**
