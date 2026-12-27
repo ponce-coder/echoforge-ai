@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import AvisoCookies from "@/components/AvisoCookies";
+import Estadisticas from "@/components/Estadisticas";
 import { NOMBRE_SITIO, URL_SITIO } from "@/lib/sitio";
 import "./globals.css";
 
@@ -41,7 +42,8 @@ export default function RootLayout({
     <html lang="es" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-bg text-t1">
         {children}
-        <Analytics />
+        <AvisoCookies />
+        <Estadisticas />
       </body>
     </html>
   );

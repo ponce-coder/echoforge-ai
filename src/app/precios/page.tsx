@@ -14,7 +14,7 @@ type Plan = { nombre: string; precio: string; periodo: string; nota: string; dis
 const PLANES: Plan[] = [
   {
     nombre: "Gratis", precio: "$0", periodo: "MXN", nota: "Disponible hoy, sin registro", disponible: true,
-    incluye: ["Generador completo: 8 categorías y +30 IAs", "Lector de PDF en tu navegador", "Humanizar texto, incluido el nivel Anti-detector", "Protección facial en imágenes y video", "Historial guardado en este navegador"],
+    incluye: ["Generador completo: 8 categorías y +30 IAs", "Lector de PDF en tu navegador", "Humanizador con 4 niveles, incluido Voz propia", "Protección facial en imágenes y video", "Historial guardado en este navegador"],
   },
   {
     nombre: "Estudiante", precio: "$49", periodo: "MXN / mes", nota: "Próximamente", disponible: false, destacado: true,

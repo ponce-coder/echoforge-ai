@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BotonPreferencias from "@/components/BotonPreferencias";
 import { CORREO_CONTACTO } from "@/lib/sitio";
 
 /** Pie común: créditos, navegación, páginas legales y contacto. */
@@ -14,7 +15,9 @@ export default function Pie() {
         <Link href="/generador" className="hover:text-t1">Generador</Link>
         <Link href="/precios" className="hover:text-t1">Precios</Link>
         <Link href="/privacidad" className="hover:text-t1">Aviso de privacidad</Link>
-        <Link href="/terminos" className="hover:text-t1">Términos de uso</Link>
+        <Link href="/terminos" className="hover:text-t1">Términos y condiciones</Link>
+        <Link href="/cookies" className="hover:text-t1">Cookies</Link>
+        <BotonPreferencias className="hover:text-t1" />
         <a href={`mailto:${CORREO_CONTACTO}`} className="hover:text-t1">Contacto</a>
       </nav>
     </footer>

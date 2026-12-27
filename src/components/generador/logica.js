@@ -308,16 +308,15 @@ export function montarGenerador(opciones = {}) {
       'Evita la estructura predecible de "introducción-desarrollo-conclusión" calcada; que fluya como pensamiento natural.',
     ],
     antidetector: [
-      'OBJETIVO PRINCIPAL: el texto debe pasar detectores de IA como GPTZero, Turnitin y Copyleaks sin ser marcado.',
-      'Escribe con perplexidad alta: usa vocabulario variado, inesperado y no siempre el más "correcto" — como lo haría un humano real.',
-      'Usa burstiness alta: alterna oraciones muy cortas con oraciones largas y complejas de forma impredecible. Ejemplo: "El resultado fue claro. Nadie lo esperaba, y eso cambió todo lo que creíamos saber sobre el proceso desde sus etapas más tempranas."',
-      'Incluye alguna opinión personal subjetiva, duda o incertidumbre del autor ("creo que", "en mi opinión", "no estoy del todo seguro pero").',
-      'Mete algún error menor intencional de estilo: una coma de más, una frase incompleta que se retoma, o una idea que se repite con otras palabras como lo haría un humano al escribir.',
-      'Evita absolutamente: listas numeradas perfectas, párrafos todos del mismo largo, conectores lógicos predecibles ("además", "por otro lado", "en primer lugar", "finalmente").',
-      'No uses palabras "banderas" de IA: "crucial", "fundamental", "es importante destacar", "en conclusión", "cabe señalar", "en el ámbito de", "en el contexto de", "a lo largo de la historia".',
-      'Varía el inicio de cada párrafo — nunca dos párrafos seguidos que empiecen con el mismo tipo de oración.',
-      'Incluye alguna referencia vaga o anécdota breve como lo haría un humano ("como me pasó una vez...", "algo similar ocurre cuando...", "recuerdo que se discutía mucho esto").',
-      'El texto final debe sentirse escrito a mano, con las irregularidades naturales de un ser humano que piensa mientras escribe.',
+      "El objetivo es un texto natural, claro y con voz propia: que suene a una persona que entiende el tema, no a una plantilla.",
+      "Usa vocabulario variado y concreto; prefiere la palabra precisa a la genérica y evita muletillas como \"crucial\", \"fundamental\", \"es importante destacar\", \"cabe señalar\" o \"en el ámbito de\".",
+      "Alterna oraciones cortas y largas según lo pida cada idea, sin un patrón repetido.",
+      "Varía el inicio de cada párrafo y usa conectores solo cuando aporten; evita la cadena \"en primer lugar… además… por otro lado… finalmente\".",
+      "Prioriza párrafos bien enlazados sobre listas; usa listas solo si el contenido realmente es una enumeración.",
+      "Cuando haga falta una opinión, experiencia, ejemplo o dato que solo el autor puede aportar, NO lo inventes: deja una marca visible [COMPLETAR: …] para que el autor lo escriba.",
+      "No inventes citas, fuentes, cifras ni anécdotas personales.",
+      "No introduzcas errores a propósito: el texto debe ser correcto y fácil de leer.",
+      "El resultado es un borrador para que el autor lo revise, lo complete con sus propias ideas y respete las reglas de su escuela o trabajo.",
     ]
   };
 
@@ -330,7 +329,7 @@ export function montarGenerador(opciones = {}) {
       poco: 'Poco — evita frases robóticas',
       medio: 'Medio — tono natural',
       mucho: 'Mucho — voz personal',
-      antidetector: '🛡️ Anti-detector — máxima humanización'
+      antidetector: '🖋️ Voz propia — máxima naturalidad'
     };
     return `\n\nINSTRUCCIONES DE HUMANIZACIÓN (nivel: ${labels[nivel] || nivel}):\n${lista.map(i => '• ' + i).join('\n')}`;
   }
